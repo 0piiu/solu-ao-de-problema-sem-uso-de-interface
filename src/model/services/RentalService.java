@@ -10,15 +10,15 @@ public class RentalService {
 	private double pricePerHour;
 	private double pricePerDay;
 	
-	private BrazilTaxServices taxService;
+	private TaxService taxService;
 	
 
-	public RentalService(double pricePerHour, double pricePerDay, BrazilTaxServices taxService) { //nao foi criado o construtor sem argumentos para obrigar a inserir os argumentos
+	public RentalService(double pricePerHour, double pricePerDay, TaxService taxService) { //nao foi criado o construtor sem argumentos para obrigar a inserir os argumentos
 		this.pricePerHour = pricePerHour;
 		this.pricePerDay = pricePerDay;
 		this.taxService = taxService;
 	}
-
+ 
 	public void processInvoice(CarRental carRental) {
 		double minutes = Duration.between(carRental.getStart(), carRental.getFinish()).toMinutes();
 		final double HOURS = minutes / 60;
